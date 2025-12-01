@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --card-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            padding: 18px 30px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h1 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .welcome-text p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .student-id {
+            background: var(--light);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 24px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:nth-child(2) {
+            border-top-color: var(--success);
+        }
+
+        .card:nth-child(3) {
+            border-top-color: #f39c12;
+        }
+
+        .card:nth-child(4) {
+            border-top-color: #9b59b6;
+        }
+
+        .card:nth-child(5) {
+            border-top-color: var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .card:nth-child(2) .card-icon {
+            color: var(--success);
+        }
+
+        .card:nth-child(3) .card-icon {
+            color: #f39c12;
+        }
+
+        .card:nth-child(4) .card-icon {
+            color: #9b59b6;
+        }
+
+        .card:nth-child(5) .card-icon {
+            color: var(--accent);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .logout-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .logout-btn {
+            background: #0a222e;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            /* box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3); */
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: #54656f;
+        }
+
+        
+        @media (max-width: 1200px) {
+            .cards {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                font-size: 20px;
+            }
+            
+            .user-info {
+                font-size: 14px;
+            }
+            
+            .welcome-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .cards {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 25px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-container {
+                width: 95%;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <span>Enrollment Dashboard</span>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h1>Welcome to Your Student Profile</h1>
+                <p>Manage your academic information and enrollment details</p>
+            </div>
+            
+        </div>
+
+        <h2>Dashboard Menu</h2>
+
+        <div class="cards">
+
+            <div class="card" onclick="window.location.href='/student/'">
+                <div class="card-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Student Profile</h3>
+                <p>View and manage your personal student information</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/subjects/'">
+                <div class="card-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Subjects</h3>
+                <p>Browse available subjects and course catalog</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/enrollment/'">
+                <div class="card-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Enrollment</h3>
+                <p>View and manage your current enrollments</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/famInfo/'">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Family Info</h3>
+                <p>Update family and guardian contact details</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/instructor/'">
+                <div class="card-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Instructors</h3>
+                <p>View instructor profiles and contact information</p>
+            </div>
+
+        </div>
+
+        <div class="logout-container">
+            <a class="logout-btn" href="{% url 'logout_user' %}">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
